@@ -1,0 +1,27 @@
+# Copy to config.yaml and adjust. Every key is optional: missing keys fall back to defaults in src/config.py
+data:
+  raw_path: data/raw/Sample - Superstore.csv
+  processed_dir: data/processed
+  encoding: latin-1
+  date_column: Order Date
+  target_column: Sales
+  date_format: "%m/%d/%Y"
+  required_columns:
+    - Order Date
+    - Sales
+  drop_columns:          # identity columns not needed for forecasting (privacy)
+    - Row ID
+    - Customer ID
+    - Customer Name
+    - Postal Code
+forecast:
+  frequency: M           # M = monthly (main mode, less noisy), W = weekly
+  horizon: null          # periods to forecast; null = default (3 months / 8 weeks). Allowed: 1-6 (M), 4-12 (W)
+  test_periods: null     # held-out periods for the single-window test; null = default (6 months / 12 weeks)
+model:
+  n_estimators: 200      # Random Forest trees
+  random_state: 42
+  model_dir: models
+logging:
+  level: INFO
+  file: logs/app.log

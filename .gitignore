@@ -1,0 +1,11 @@
+__pycache__/
+.pytest_cache/
+.venv/
+config.yaml
+logs/*.log
+data/raw/*.csv
+.idea/
+data/processed/*
+!data/processed/.gitkeep
+reports/figures/
+.idea/
